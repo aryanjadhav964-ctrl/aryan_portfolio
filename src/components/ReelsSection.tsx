@@ -27,16 +27,24 @@ export default function ReelsSection() {
   };
 
   return (
-    <section id="reels" className="py-28 relative overflow-hidden">
-      <div className="absolute inset-0 bg-background pointer-events-none" />
+    <section
+      id="reels"
+      className="py-24 sm:py-28 relative overflow-hidden bg-gradient-to-b from-[#F8FAFC] via-[#F0FDF4]/50 to-[#F8FAFC]"
+    >
+      <div
+        aria-hidden="true"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[540px] h-[320px] rounded-full bg-[#38BDF8]/15 blur-[120px] pointer-events-none"
+      />
 
       <div className="section-container relative z-10">
         <AnimatedSection className="text-center mb-12">
-          <p className="text-primary text-sm font-medium uppercase tracking-[0.2em] mb-3">Portfolio</p>
-          <h2 className="section-title font-display">
-            Reels That <span className="text-primary">Performed</span>
+          <span className="inline-flex items-center px-3.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-700 text-xs font-semibold uppercase tracking-[0.18em] mb-4">
+            Creative &amp; Reels
+          </span>
+          <h2 className="section-title">
+            Reels That <span className="text-emerald-600">Performed</span>
           </h2>
-          <p className="text-muted-foreground text-lg mt-4 max-w-xl mx-auto">
+          <p className="text-slate-600 text-base sm:text-lg mt-4 max-w-xl mx-auto">
             Each reel crafted to hook viewers in the first 3 seconds.
           </p>
         </AnimatedSection>
@@ -48,7 +56,7 @@ export default function ReelsSection() {
               variant="outline"
               size="icon"
               onClick={() => scroll('left')}
-              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 z-10 rounded-full md:-translate-x-6 shadow-md bg-background"
+              className="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-2 sm:-translate-x-4 z-10 rounded-full md:-translate-x-6 shadow-md bg-white/95 border-slate-200 text-slate-900 hover:bg-white"
               aria-label="Scroll left"
             >
               <ChevronLeft size={20} />
@@ -57,7 +65,7 @@ export default function ReelsSection() {
               variant="outline"
               size="icon"
               onClick={() => scroll('right')}
-              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 z-10 rounded-full md:translate-x-6 shadow-md bg-background"
+              className="absolute right-0 top-1/2 -translate-y-1/2 translate-x-2 sm:translate-x-4 z-10 rounded-full md:translate-x-6 shadow-md bg-white/95 border-slate-200 text-slate-900 hover:bg-white"
               aria-label="Scroll right"
             >
               <ChevronRight size={20} />
@@ -78,7 +86,7 @@ export default function ReelsSection() {
                 >
                   {/* Phone-sized card */}
                   <Card
-                    className="relative w-[200px] h-[356px] md:w-[220px] md:h-[390px] overflow-hidden group cursor-pointer border-border"
+                    className="relative w-[200px] h-[356px] md:w-[220px] md:h-[390px] overflow-hidden group cursor-pointer rounded-3xl border-slate-200/80 shadow-md"
                     onClick={() => reel.href && window.open(reel.href, '_blank')}
                   >
                     {/* Background */}
@@ -100,9 +108,11 @@ export default function ReelsSection() {
                         <div className={`absolute inset-0 bg-gradient-to-br ${reel.color} opacity-80`} />
 
                         {/* Overlay noise texture */}
-                        <div className="absolute inset-0 opacity-20 mix-blend-overlay"
+                        <div
+                          className="absolute inset-0 opacity-20 mix-blend-overlay"
                           style={{
-                            backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\'/%3E%3C/svg%3E")',
+                            backgroundImage:
+                              'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\'/%3E%3C/svg%3E")',
                           }}
                         />
 
@@ -141,8 +151,8 @@ export default function ReelsSection() {
                     </div>
 
                     {/* Bottom info */}
-                    <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/70 to-transparent">
-                      <p className="text-white/50 text-[10px] uppercase tracking-widest mb-0.5">{reel.category}</p>
+                    <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/75 to-transparent">
+                      <p className="text-white/70 text-[10px] uppercase tracking-widest mb-0.5">{reel.category}</p>
                       <p className="text-white font-semibold text-sm leading-tight mb-2">{reel.title}</p>
                       <div className="flex items-center gap-3 text-white/70 text-xs">
                         <span className="flex items-center gap-1"><Eye size={11} />{reel.views}</span>
